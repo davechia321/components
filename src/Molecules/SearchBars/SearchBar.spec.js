@@ -11,8 +11,26 @@ describe('SearchBar component', () => {
     expect(tree).toMatchSnapshot()
   })
 
+  it('renders correctly with value', () => {
+    const component = shallow(<SearchBar value='My search' />)
+    const tree = toJson(component)
+    expect(tree).toMatchSnapshot()
+  })
+
   it('renders correctly with borderColor', () => {
     const component = shallow(<SearchBar borderColor='gold' />)
+    const tree = toJson(component)
+    expect(tree).toMatchSnapshot()
+  })
+
+  it('renders correctly with handleChange', () => {
+    const component = shallow(<SearchBar handleChange={() => console.log('change')} />)
+    const tree = toJson(component)
+    expect(tree).toMatchSnapshot()
+  })
+
+  it('renders correctly with handleClick', () => {
+    const component = shallow(<SearchBar handleClick={() => console.log('click')} />)
     const tree = toJson(component)
     expect(tree).toMatchSnapshot()
   })

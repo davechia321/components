@@ -32,17 +32,20 @@ const IconContainer = styled.div`
   background-color: ${props => props.theme['gold']};
 `
 
-const SearchBar = ({ children, borderColor }) => (
+const SearchBar = ({ children, borderColor, value, handleChange, handleClick, ...rest }) => (
   <BaseSearchBar>
-    <Input borderColor={borderColor} />
+    <Input borderColor={borderColor} value={value} onChange={handleChange} {...rest} />
     <IconContainer>
-      <Icon name='search-filled' size='20px' selectable />
+      <Icon name='search-filled' size='20px' selectable onClick={handleClick} />
     </IconContainer>
   </BaseSearchBar>
 )
 
 SearchBar.propTypes = {
-  borderColor: PropTypes.string
+  value: PropTypes.any,
+  borderColor: PropTypes.string,
+  handleChange: PropTypes.func,
+  handleClick: PropTypes.func
 }
 
 SearchBar.defaultProps = {
